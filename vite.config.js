@@ -1,0 +1,23 @@
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    server: {
+        host: '0.0.0.0', // Listen on all network interfaces
+        port: 3000, // Specify the port
+        hmr: {
+            host: 'localhost', // HMR host
+            protocol: 'ws', // Use WebSocket protocol
+            port: 3000, // HMR port
+        },
+        watch: {
+            usePolling: true, // Enable polling (useful for certain environments)
+        }, 
+    },    
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js'],
+            refresh: true,
+        }),
+    ],
+});

@@ -1,0 +1,47 @@
+services:
+
+  # 1er servicio (web server nginx - php 8.2)
+  web:
+    image: nginx-php8.2 # imagen personalizada
+    container_name: estados-web # nombre para referirse al servicio
+    ports:
+      - 8010:80 # puerto de mi pc:puerto del servicio
+    volumes:
+      - ./:/usr/share/nginx/html # carpeta local:vincula a carpeta html de nginx
+      - ./default.conf:/etc/nginx/conf.d/default.conf
+    working_dir: /usr/share/nginx/html
+    networks:
+      - app-network
+
+  # 2do servicio (bd mysql 8.2)
+  db:
+    image: mysql:8.2 # imagen oficial
+    container_name: estados-db
+    environment:
+      MYSQL_ROOT_PASSWORD: 12345
+    ports:
+      - 3306:3306 # puerto de mi pc:puerto del servicio
+    volumes:
+      - mysql-data:/var/lib/mysql # carpeta local:vincula a carpeta de mysql
+    networks:
+      - app-network
+
+    # 3re servicio (node 20)
+  node:
+    image: node:20-alpine # imagen oficial
+    container_name: estados-node
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - 3000:3000
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
