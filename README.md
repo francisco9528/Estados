@@ -66,3 +66,7 @@ docker exec estados-web php artisan migrate
 ```bash
 http://localhost:8010/
 ```
+
+![alt text](<Captura de pantalla 2025-10-06 a la(s) 1.33.17 p.m..png>)
+
+![alt text](<Captura de pantalla 2025-10-06 a la(s) 1.33.35 p.m..png>)
