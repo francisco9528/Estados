@@ -81,7 +81,7 @@ class EstadosController extends Controller
                 throw new Exception("Error Processing Request", 1);
             }
 
-            $token = env('TOKEN_COP0MEX');
+            $token = env('TOKEN_COPOMEX');
 
             // URL de la solicitud
             $url = 'https://api.copomex.com/query/get_estados?token=' . $token;

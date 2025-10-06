@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 // Página de inicio redirige a la vista de estados
 Route::get('/', function () {
 
-    $token_copomex = env('TOKEN_COP0MEX', '');
+    $token_copomex = env('TOKEN_COPOMEX', '');
     return view('estados',compact('token_copomex'));
 });
 
